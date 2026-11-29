@@ -283,7 +283,6 @@
     el.innerHTML =
       '<div class="currently">' +
         "<div>" +
-          '<h2 class="sr-only">Currently</h2>' +
           (reading ? row("Reading", reading) : "") +
           (justRead ? row("Just read", justRead) : "") +
           (before ? row("Before that,", before) : "") +
@@ -368,6 +367,65 @@
     var items = short && r.highlights && r.highlights.length ? r.highlights : (r.points || []).map(function (p) { return p.t || p; });
     if (!items.length) return "";
     return '<ul class="' + cls + '">' + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+  }
+
+  // ---------- home (split layout) ----------
+  // Left: who, what, sections, socials (pinned on desktop). Right: work grid, roles, reading, game.
+  function renderHomeAside() {
+    var el = $("home-aside");
+    if (!el) return;
+    var sections = [["work", "Work"], ["experience", "Experience"], ["reading", "Reading"], ["play", "Play"]];
+    var pages = [["work.html", "All work"], ["concepts.html", "Concepts"], ["books.html", "Books"]];
+    el.innerHTML =
+      '<h1 class="ha-name">' + esc(SITE.name || "") + "</h1>" +
+      (SITE.role ? '<p class="ha-role">' + esc(SITE.role) + "</p>" : "") +
+      (SITE.intro ? '<p class="ha-bio">' + esc(SITE.intro) + "</p>" : "") +
+      '<nav class="ha-nav" aria-label="Sections"><ul>' + sections.map(function (s) {
+        return '<li><a href="#' + s[0] + '" data-spy="' + s[0] + '">' + s[1] + "</a></li>";
+      }).join("") + "</ul></nav>" +
+      '<div class="ha-foot">' + socialsHTML() +
+        '<nav class="ha-pages" aria-label="Pages">' + pages.map(function (p) { return '<a href="' + p[0] + '">' + p[1] + "</a>"; }).join("") + "</nav>" +
+      "</div>";
+    // Highlight the section in view.
+    var links = [].slice.call(el.querySelectorAll("[data-spy]"));
+    function mark(id) { links.forEach(function (l) { if (l.getAttribute("data-spy") === id) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current"); }); }
+    mark("work");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
+      }, { rootMargin: "-35% 0px -60% 0px" });
+      sections.forEach(function (s) { var t = $(s[0]); if (t) io.observe(t); });
+    }
+  }
+
+  function renderHomeGrid() {
+    var el = $("home-grid");
+    if (!el) return;
+    // Case studies first, then projects that have a screen to show. Adding either adds a card.
+    var items = (window.CONCEPTS || []).filter(function (c) { return c.image; }).map(function (c) {
+      return { title: c.title, href: c.link, ext: !!c.link, src: c.image, bg: c.bg, full: true };
+    }).concat(PROJECTS.filter(function (p) { return p.media; }).map(function (p) {
+      return { title: p.title, href: "work.html#" + slug(p.title), ext: false, src: p.thumb || p.media, bg: p.bg, full: false };
+    }));
+    el.innerHTML = items.map(function (it) {
+      var attrs = it.href ? ' href="' + esc(it.href) + '"' + (it.ext ? ' target="_blank" rel="noopener"' : "") : "";
+      return "<a class=\"hg-card\"" + attrs + ">" +
+        '<div class="hg-art' + (it.full ? " is-full" : "") + '" style="--hg-bg:' + esc(it.bg || "#15151a") + '">' +
+          mediaTag(it.src, it.title, ' loading="lazy" decoding="async"') + "</div>" +
+        '<h3 class="hg-title">' + esc(it.title) + (it.ext ? ' <span class="hg-ext" aria-hidden="true">' + ARROW_UR + "</span>" : "") + "</h3></a>";
+    }).join("");
+  }
+
+  function renderHomeRoles() {
+    var el = $("home-roles");
+    if (!el) return;
+    el.innerHTML = (window.WORK_LIFE || []).map(function (r) {
+      var logo = r.logo ? '<span class="hr-logo"><img src="' + esc(r.logo) + '" alt="" loading="lazy"></span>' :
+        '<span class="hr-logo is-mono" aria-hidden="true">' + esc((r.company || "?").charAt(0)) + "</span>";
+      return "<li>" + logo + '<div class="hr-body"><div class="hr-head"><h3 class="hr-title">' + esc(r.role) +
+        ' <span class="hr-co">' + esc(r.company) + '</span></h3><span class="hr-dates">' + esc(r.dates || "") + "</span></div>" +
+        (r.line ? '<p class="hr-line">' + esc(r.line) + "</p>" : "") + "</div></li>";
+    }).join("");
   }
 
   // Home: work life as a short timeline, styled like the book list.
@@ -672,8 +730,8 @@
     }, 60);
   }
   function startReveal() {
-    var els = [].slice.call(document.querySelectorAll("main > section, .case, .role, .shelf-group, .contact, .fetch, .garden"));
-    document.querySelectorAll(".catalogue, .experiments, .roles, .book-list, .tiles, .work-list, .concepts-grid").forEach(function (list) {
+    var els = [].slice.call(document.querySelectorAll("main > section, .case, .role, .shelf-group, .contact, .garden"));
+    document.querySelectorAll(".catalogue, .experiments, .roles, .book-list, .tiles, .work-list, .concepts-grid, .home-grid").forEach(function (list) {
       list.classList.add("stagger");
       [].forEach.call(list.children, function (c, i) { c.style.setProperty("--si", Math.min(i, 8)); });
     });
@@ -713,10 +771,12 @@
   }
 
   renderHeader();
-  wireMail();
   renderContact();
   renderLookSwitch();
   if (page === "home") {
+    renderHomeAside();
+    renderHomeGrid();
+    renderHomeRoles();
     renderBio();
     renderCurrently();
     renderCatalogue();
@@ -729,6 +789,7 @@
   if (page === "work") renderWork();
   if (page === "work-life") renderWorkLife();
   if (page === "books") renderBooks();
+  wireMail();   // after every page renders its socials (header or home sidebar)
   startClock();
   startReveal();
 })();

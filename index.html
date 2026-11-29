@@ -16,59 +16,52 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1129i">
-  <link rel="stylesheet" href="css/looks.css?v=1129i">
-  <link rel="stylesheet" href="css/motion.css?v=1129i">
-  <link rel="stylesheet" href="css/layouts.css?v=1129i">
-  <link rel="stylesheet" href="css/looks-playful.css?v=1129i">
-  <link rel="stylesheet" href="css/looks-dark-extra.css?v=1129i">
-  <link rel="stylesheet" href="css/home.css?v=1129i">
+  <link rel="stylesheet" href="css/style.css?v=1129l">
+  <link rel="stylesheet" href="css/looks.css?v=1129l">
+  <link rel="stylesheet" href="css/motion.css?v=1129l">
+  <link rel="stylesheet" href="css/layouts.css?v=1129l">
+  <link rel="stylesheet" href="css/looks-playful.css?v=1129l">
+  <link rel="stylesheet" href="css/looks-dark-extra.css?v=1129l">
+  <link rel="stylesheet" href="css/home.css?v=1129l">
 </head>
 <body data-page="home">
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="wrap">
-    <header class="site-header" id="site-header"></header>
+  <div class="home-split">
+    <aside class="home-aside" id="home-aside"></aside>
 
-    <main id="main">
-      <section class="bio" id="bio" aria-label="About"></section>
-
-      <section aria-labelledby="concepts-title">
-        <div class="sec-head">
-          <h2 class="sec-title" id="concepts-title">Case study</h2>
-        </div>
-        <div class="experiments concepts-row" id="concepts-row"></div>
+    <main id="main" class="home-main">
+      <section id="work" aria-labelledby="work-title">
+        <h2 class="home-label" id="work-title">Work</h2>
+        <div class="home-grid" id="home-grid"></div>
       </section>
 
-      <section class="work-focus" aria-labelledby="experiments-title">
-        <div class="sec-head">
-          <h2 class="sec-title" id="experiments-title">Selected work</h2>
-        </div>
-        <div class="work-cards" id="experiments"></div>
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 class="home-label" id="experience-title">Experience</h2>
+        <ul class="home-roles" id="home-roles"></ul>
       </section>
 
-      <section aria-labelledby="worklife-title">
-        <div class="sec-head">
-          <h2 class="sec-title" id="worklife-title">Work life</h2>
-        </div>
-        <ul class="book-list job-list" id="jobs"></ul>
+      <section id="reading" aria-labelledby="reading-title">
+        <h2 class="home-label" id="reading-title">Reading</h2>
+        <div id="currently"></div>
       </section>
 
-      <section id="currently" aria-label="Currently"></section>
-
+      <section id="play" aria-labelledby="play-title">
+        <h2 class="home-label" id="play-title">Play</h2>
+      </section>
     </main>
-
-    <footer class="contact" id="contact"></footer>
   </div>
 
-  <script src="data/site.js?v=1129i"></script>
-  <script src="data/books.js?v=1129i"></script>
-  <script src="data/projects.js?v=1129i"></script>
-  <script src="data/catalogue.js?v=1129i"></script>
-  <script src="data/concepts.js?v=1129i"></script>
-  <script src="data/worklife.js?v=1129i"></script>
-  <script src="js/app.js?v=1129i"></script>
-  <script src="js/effects.js?v=1129i"></script>
-  <script src="js/fetch.js?v=1129i"></script>
+  <footer class="contact" id="contact"></footer>
+
+  <script src="data/site.js?v=1129l"></script>
+  <script src="data/books.js?v=1129l"></script>
+  <script src="data/projects.js?v=1129l"></script>
+  <script src="data/catalogue.js?v=1129l"></script>
+  <script src="data/concepts.js?v=1129l"></script>
+  <script src="data/worklife.js?v=1129l"></script>
+  <script src="js/app.js?v=1129l"></script>
+  <script src="js/effects.js?v=1129l"></script>
+  <script src="js/fetch.js?v=1129l"></script>
 </body>
 </html>

@@ -19,6 +19,7 @@ window.CONCEPTS = [
     tag: "Food delivery · Trust",
     year: "2026",
     image: "assets/concepts/swiggy-allergen.jpg",
+    bg: "linear-gradient(160deg, #3a200e, #1a100a)",   // Home card background
     link: "https://athulya-cloud.github.io/swiggy-allergen-filter/"
   }
 ];

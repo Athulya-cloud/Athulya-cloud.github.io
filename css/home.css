@@ -195,3 +195,63 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 .cc-wide-arrow { display: inline-flex; vertical-align: 0.1em; margin-left: 2px; color: var(--text-muted); transition: transform .25s var(--ease-page), color .2s; }
 .cc-wide:hover .cc-wide-arrow { color: var(--text); transform: translate(2px, -2px); }
 .cc-wide-title { margin-top: 0; }
+
+/* =========================================================
+   Home: split layout (option 1 · Grid). See DESIGN.md.
+   ========================================================= */
+.home-split { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 72px; }
+.home-aside { position: sticky; top: 0; height: 100vh; height: 100dvh; padding: 64px 0 36px; display: flex; flex-direction: column; }
+.ha-name { margin: 0 0 8px; color: var(--text); font-family: var(--font-display); font-size: 36px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; }
+.ha-role { margin: 0 0 18px; color: var(--text-muted); font-size: 14.5px; }
+.ha-bio { margin: 0 0 32px; color: var(--text-soft); font-size: 14.5px; line-height: 1.6; }
+.ha-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ha-nav a { display: inline-flex; align-items: center; gap: 12px; min-height: 30px; color: var(--text-subtle); font-size: 13px; text-decoration: none !important; background-image: none !important; }
+.ha-nav a::before { content: ""; width: 24px; height: 1px; background: currentColor; transition: width .25s var(--ease-page); }
+.ha-nav a:hover, .ha-nav a[aria-current] { color: var(--text); }
+.ha-nav a:hover::before, .ha-nav a[aria-current]::before { width: 48px; }
+.ha-foot { margin-top: auto; display: grid; gap: 14px; }
+.ha-foot .head-socials { position: static; }
+.ha-foot .mail-pop { left: -6px; right: auto; top: auto; bottom: 30px; }
+.ha-pages { display: flex; gap: 14px; font-size: 13px; }
+.ha-pages a { color: var(--text-muted); }
+.ha-pages a:hover { color: var(--text); }
+.home-main { padding: 64px 0 96px; display: grid; gap: 72px; min-width: 0; }
+.home-main > section { scroll-margin-top: 24px; margin: 0 !important; padding: 0 !important; }
+#currently { margin: 0; padding: 0; }
+.home-label { margin: 0 0 16px; color: var(--text-subtle); font-size: 13px; font-weight: 500; }
+
+.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+.hg-card { display: block; color: var(--text); text-decoration: none !important; background-image: none !important; }
+.hg-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 14px; }
+.hg-art { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--hg-bg); }
+.hg-art :is(img, video) { position: absolute; inset: 0; margin: auto; max-width: 84%; max-height: 84%; width: auto; height: auto; border-radius: 6px; box-shadow: 0 18px 36px -16px #000; transition: transform .45s var(--ease-page); }
+.hg-art.is-full :is(img, video) { max-width: none; max-height: none; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+.hg-card:hover .hg-art :is(img, video) { transform: translateY(-3px) scale(1.02); }
+.hg-card:hover .hg-art.is-full :is(img, video) { transform: scale(1.03); }
+.hg-title { margin: 10px 2px 0; font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+.hg-ext { display: inline-flex; color: var(--text-muted); vertical-align: 0.05em; }
+
+.home-roles { list-style: none; margin: 0; padding: 0; }
+.home-roles li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); }
+.home-roles li:last-child { border-bottom: 1px solid var(--border); }
+.hr-logo { width: 32px; height: 32px; border-radius: 7px; background: #fff; overflow: hidden; display: grid; place-items: center; }
+.hr-logo img { width: 100%; height: 100%; object-fit: contain; }
+.hr-logo.is-mono { background: var(--panel); color: var(--text); font-weight: 700; font-size: 13px; box-shadow: inset 0 0 0 1px var(--border); }
+.hr-head { display: flex; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; }
+.hr-title { margin: 0; color: var(--text); font-size: 15px; font-weight: 600; }
+.hr-co { color: var(--text-muted); font-weight: 400; }
+.hr-dates { color: var(--text-subtle); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.hr-line { margin: 3px 0 0; color: var(--text-muted); font-size: 14px; }
+
+#reading #currently .currently { margin: 0; }
+#play .fetch { margin: 0; }
+.home-split ~ .contact { display: none; }
+
+@media (max-width: 860px) {
+  .home-split { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .home-aside { position: static; height: auto; padding: 48px 0 0; }
+  .ha-nav { display: none; }
+  .ha-foot { margin-top: 0; }
+  .home-main { padding-top: 48px; gap: 56px; }
+}
+@media (max-width: 480px) { .home-grid { grid-template-columns: minmax(0, 1fr); } }

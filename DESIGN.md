@@ -44,7 +44,7 @@ Built from 10 real personal sites by product engineers, design engineers and Dev
 - Text column 640px (`.wrap`). Selected work cards may break out to 1000px.
 - Section = small label on the left, optional "See all →" on the right. No rules, no dashes.
 - Lists, not cards, for roles, books, secondary projects: title · one line · date right-aligned.
-- Home order: intro → case study (proof) → selected work → work life → currently → game.
+- Home is a split layout (after brittanychiang.com): pinned left side = name, role, bio, section links (Work · Experience · Reading · Play), socials, page links. Right side = Work grid (2 columns, 16:10 cards, case studies first; a new project adds a card) → Experience (every role, one line max) → Reading → Play (Bug Run). Phone: one column, section links hidden.
 
 ### Spacing
 - 64–80px between sections; 8–12px inside them.

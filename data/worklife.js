@@ -1,6 +1,7 @@
 // Work life, shown on Home. Newest first; the first role opens by default.
 // points: optional list of { k: bold label, t: sentence }, shown as bullets under text.
 // logo: a small square company logo ("" shows the first letter instead).
+// line: optional one-liner shown under the role on Home ("" or missing = title and dates only).
 // Text is condensed from your APM resume (Nov 2026). Rewrite it in your own voice:
 // a portfolio can say what you enjoyed or learned, not just what you shipped.
 window.WORK_LIFE_INTRO = [
@@ -17,6 +18,7 @@ window.WORK_LIFE = [
     dates: "Nov 2025 – Now",
     text: "",
     // Home shows these 3; the Work life page shows every point below.
+    line: "Built an AI pipeline that took tutorials from one every 5 days to 40 in 63 days.",
     highlights: [
       "Built an AI pipeline that turns one app build into ready-to-publish tutorials. Output went from one post every 5 days to 40 in 63 days.",
       "Tested ToolJet 4.0 before launch and logged 36 bugs, 7 of them critical or high.",
@@ -41,6 +43,7 @@ window.WORK_LIFE = [
     logo: "assets/logos/deloitte.png",
     url: "",
     dates: "Jun 2024 – Sep 2025",
+    line: "Helped secure claims on over £100M of R&D spend.",
     text: "Managed UK and Belgium R&D tax credit projects in the Global Investment & Innovation team. Worked as the link between technical and tax teams, from gathering requirements to delivering client reports. Helped secure claims on over £100M of R&D spend, bringing clients over £20M in benefits."
   },
   {

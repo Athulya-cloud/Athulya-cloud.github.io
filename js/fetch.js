@@ -379,7 +379,8 @@
     el.innerHTML = '<canvas aria-hidden="true"></canvas>';
     canvas = el.querySelector("canvas");
     ctx = canvas.getContext("2d");
-    contact.parentNode.insertBefore(el, contact);
+    var host = document.getElementById("play");
+    if (host) host.appendChild(el); else contact.parentNode.insertBefore(el, contact);
     reset();
     resize();
 
