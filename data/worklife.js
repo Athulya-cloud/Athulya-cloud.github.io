@@ -17,7 +17,7 @@ window.WORK_LIFE = [
     url: "https://www.tooljet.com",
     dates: "Nov 2025 – Now",
     text: "",
-    // Home shows these 3; the Work life page shows every point below.
+    // highlights: not shown now (Home and Work life both show points).
     line: "Built an AI pipeline that took tutorials from one every 5 days to 40 in 63 days.",
     highlights: [
       "Built an AI pipeline that turns one app build into ready-to-publish tutorials. Output went from one post every 5 days to 40 in 63 days.",
