@@ -25,16 +25,11 @@ window.WORK_LIFE = [
       "Benchmarked ToolJet's MCP against Retool's: tool calls took 41% less time."
     ],
     points: [
-      { k: "Content pipeline", t: "Built an automated AI pipeline that turns one app build into ready-to-publish tutorials for multiple platforms, which sped up content delivery." },
-      { k: "Community", t: "Posted and engaged with developers on X every day to learn what our target users need." },
-      { k: "Competitor research", t: "Studied Lovable, Replit, Retool, Softr and ServiceNow to see where ToolJet stood on build speed, token use and cost. Helped close the gaps this found." },
-      { k: "Pricing research", t: "Compared what the same AI credit budget can build on Lovable, Replit, Retool and Superblocks, using a real test app on each." },
-      { k: "Product testing", t: "Tested ToolJet in depth and against competitors, and reported product gaps. Several have since been fixed." },
-      { k: "MCP feedback", t: "Suggested features based on early versions of ToolJet's MCP. Some are now on the roadmap." },
-      { k: "Product strategy", t: "Researched how ToolJet could get listed in AI tool marketplaces such as Cursor, GitHub Copilot and Microsoft Copilot, and mapped each platform's application steps." },
-      { k: "SEO and AEO", t: "Improved how ToolJet content shows up in search engines and AI answers." },
-      { k: "Launch", t: "Designed the ToolJet 4.0 launch email campaigns, wrote the newsletter, and worked with the designer on launch posters." },
-      { k: "Academy", t: "Co-wrote the ToolJet Admin course on enterprise deployment, infrastructure and security with other DevRels." }
+      { k: "Product discovery & competitive intelligence", t: "Evaluated ToolJet against competing low-code platforms and AI app builders on app build quality, development speed, AI token use and cost, including AI credit benchmarking across platforms. Presented the findings to leadership and the product team, covering product strengths, gaps and opportunities." },
+      { k: "Voice of customer & product strategy", t: "Found product gaps through hands-on use, competitive analysis and developer community engagement. Shared recommendations with the product team that contributed to product improvements and shaped the MCP feature roadmap. Evaluated distribution across 9 AI-tool marketplaces and identified the product and licensing changes needed to submit." },
+      { k: "Product quality & release management", t: "Led pre-release validation of ToolJet 4.0 across the React Builder, the Visual Builder and MCP. Set bug severity guidelines and go/no-go criteria, and uncovered a large number of functional defects and usability issues before launch." },
+      { k: "Product growth & user activation", t: "Improved ToolJet's content discoverability through SEO and AEO. Set up an onboarding email journey for new ToolJet Cloud users to improve product discovery and activation. Built an AI content pipeline with n8n, Python and Claude Code that produced 40 tutorials in 9 weeks and tripled publishing velocity." },
+      { k: "Go-to-market & developer education", t: "Coordinated cross-functional launch work for ToolJet MCP and ToolJet 4.0, including email campaigns, newsletters, Product Hunt messaging and prospect demos. Co-authored the ToolJet Academy \u201cToolJet Admin\u201d course on enterprise deployment, infrastructure and governance." }
     ]
   },
   {

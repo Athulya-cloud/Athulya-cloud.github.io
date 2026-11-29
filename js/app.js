@@ -364,9 +364,11 @@
 
   // Work life bullets: [{ k, t }] -> <ul>
   function jobPoints(r, cls, short) {
-    var items = short && r.highlights && r.highlights.length ? r.highlights : (r.points || []).map(function (p) { return p.t || p; });
+    var items = short && r.highlights && r.highlights.length ? r.highlights.map(esc) : (r.points || []).map(function (p) {
+      return p.t ? (p.k ? "<strong>" + esc(p.k) + "</strong><br>" : "") + esc(p.t) : esc(p);
+    });
     if (!items.length) return "";
-    return '<ul class="' + cls + '">' + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+    return '<ul class="' + cls + '">' + items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
   }
 
   // ---------- home (split layout) ----------
