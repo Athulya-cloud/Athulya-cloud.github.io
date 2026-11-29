@@ -425,7 +425,10 @@
         '<span class="hr-logo is-mono" aria-hidden="true">' + esc((r.company || "?").charAt(0)) + "</span>";
       return "<li>" + logo + '<div class="hr-body"><div class="hr-head"><h3 class="hr-title">' + esc(r.role) +
         ' <span class="hr-co">' + esc(r.company) + '</span></h3><span class="hr-dates">' + esc(r.dates || "") + "</span></div>" +
-        (r.line ? '<p class="hr-line">' + esc(r.line) + "</p>" : "") + "</div></li>";
+        (r.line ? '<p class="hr-line">' + esc(r.line) + "</p>" : "") +
+        (r.points && r.points.length ? '<ul class="hr-points">' + r.points.map(function (pt) {
+          return '<li><details class="hr-pt"><summary>' + esc(pt.k) + '</summary><p>' + esc(pt.t) + "</p></details></li>";
+        }).join("") + "</ul>" : "") + "</div></li>";
     }).join("");
   }
 

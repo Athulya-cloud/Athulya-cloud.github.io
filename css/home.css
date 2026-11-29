@@ -229,8 +229,8 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 .hg-ext { display: inline-flex; color: var(--text-muted); vertical-align: 0.05em; }
 
 .home-roles { list-style: none; margin: 0; padding: 0; }
-.home-roles li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); }
-.home-roles li:last-child { border-bottom: 1px solid var(--border); }
+.home-roles > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); }
+.home-roles > li:last-child { border-bottom: 1px solid var(--border); }
 .hr-logo { width: 32px; height: 32px; border-radius: 7px; background: #fff; overflow: hidden; display: grid; place-items: center; }
 .hr-logo img { width: 100%; height: 100%; object-fit: contain; }
 .hr-logo.is-mono { background: var(--panel); color: var(--text); font-weight: 700; font-size: 13px; box-shadow: inset 0 0 0 1px var(--border); }
@@ -304,3 +304,13 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 .rail-main .concept-title { margin: 18px 0 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
 .rail-main .concept-problem { max-width: 60ch; }
 .rail-main .sec-title, [data-look="pinboard"] .rail-main .sec-title { margin: 0 0 16px; color: var(--text-subtle); font-size: 13px; font-weight: 500; }
+
+/* Home Experience: role sections, one line each, click to open */
+.hr-points { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
+.hr-pt summary { display: flex; align-items: flex-start; gap: 10px; padding: 4px 0; color: var(--text); font-size: 14px; cursor: pointer; list-style: none; }
+.hr-pt summary::-webkit-details-marker { display: none; }
+.hr-pt summary::before { content: ""; flex: none; width: 6px; height: 6px; margin: 7px 2px 0 0; border-right: 1.5px solid var(--text-muted); border-bottom: 1.5px solid var(--text-muted); transform: rotate(-45deg); transition: transform .2s ease; }
+.hr-pt[open] summary::before { transform: rotate(45deg); margin-top: 5px; }
+.hr-pt summary:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.hr-pt p { margin: 2px 0 10px 18px; max-width: 62ch; color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .hr-pt summary::before { transition: none; } }
