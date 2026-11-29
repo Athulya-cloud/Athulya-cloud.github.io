@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-look="pinboard" data-base="calm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product concepts · Athulya R</title>
+  <meta name="description" content="Product ideas and use cases Athulya has thought through.">
+  <script>
+    // One look (Pinboard). Motion follows the visitor's reduced-motion setting.
+    (function () {
+      var r = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var d = { look: "pinboard", base: "calm", anim: still ? "off" : "drift", motion: still ? "off" : "on", footer: "none", work: "row", hero: "simple", bg: "plain", radius: "round", density: "airy", accent: "look", nav: "inline" };
+      for (var k in d) r.setAttribute("data-" + k, d[k]);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=1129i">
+  <link rel="stylesheet" href="css/looks.css?v=1129i">
+  <link rel="stylesheet" href="css/motion.css?v=1129i">
+  <link rel="stylesheet" href="css/layouts.css?v=1129i">
+  <link rel="stylesheet" href="css/looks-playful.css?v=1129i">
+  <link rel="stylesheet" href="css/looks-dark-extra.css?v=1129i">
+  <link rel="stylesheet" href="css/home.css?v=1129i">
+</head>
+<body data-page="concepts">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="wrap">
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main">
+      <section class="page-head page-head--plain">
+        <h1 class="page-lead">Product concepts</h1>
+        <p class="page-intro" id="concepts-intro"></p>
+      </section>
+
+      <section aria-label="Concepts">
+        <div class="concepts-grid" id="concepts-grid"></div>
+      </section>
+    </main>
+
+    <footer class="contact" id="contact"></footer>
+  </div>
+
+  <script src="data/site.js?v=1129i"></script>
+  <script src="data/books.js?v=1129i"></script>
+  <script src="data/projects.js?v=1129i"></script>
+  <script src="data/catalogue.js?v=1129i"></script>
+  <script src="data/concepts.js?v=1129i"></script>
+  <script src="js/app.js?v=1129i"></script>
+  <script src="js/effects.js?v=1129i"></script>
+</body>
+</html>

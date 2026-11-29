@@ -1,0 +1,122 @@
+/* =========================================================
+   MOTION STYLES. Picked in the Style panel; stored per visitor.
+   html[data-anim] = off | drift | curtain | spring | parallax | decode
+   html[data-motion] = on | off (on whenever data-anim isn't off)
+   ========================================================= */
+:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-reveal: cubic-bezier(.22, .7, .2, 1);
+  --ease-pop: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* Page to page */
+::view-transition-old(root) { animation: vt-out .22s ease both; }
+::view-transition-new(root) { animation: vt-in .6s var(--ease-out) both; }
+html[data-motion="off"]::view-transition-old(root),
+html[data-motion="off"]::view-transition-new(root) { animation: none; }
+@keyframes vt-out { to { opacity: 0; filter: blur(4px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+
+.w { display: inline-block; }
+
+/* ---------- DRIFT: rise out of a blur ---------- */
+html[data-anim="drift"] .reveal {
+  opacity: 0; translate: 0 32px; filter: blur(10px);
+  transition: opacity 1s var(--ease-out), translate 1.3s var(--ease-out), filter 1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html[data-anim="drift"] .reveal.is-in { opacity: 1; translate: 0 0; filter: none; }
+html[data-anim="drift"] .reveal .stagger > * {
+  opacity: 0; translate: 0 22px; filter: blur(6px);
+  transition: opacity .9s var(--ease-out), translate 1.1s var(--ease-out), filter .9s var(--ease-out);
+  transition-delay: calc(var(--si, 0) * 90ms + 160ms);
+}
+html[data-anim="drift"] .reveal.is-in .stagger > * { opacity: 1; translate: 0 0; filter: none; }
+html[data-anim="drift"] .split .wi {
+  display: inline-block; opacity: 0; translate: 0 .6em; filter: blur(12px);
+  transition: opacity 1s var(--ease-out), translate 1.2s var(--ease-out), filter 1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms + 80ms);
+}
+html[data-anim="drift"] .split.split-in .wi { opacity: 1; translate: 0 0; filter: none; }
+
+/* ---------- CURTAIN: masked, editorial wipes ---------- */
+html[data-anim="curtain"] .reveal {
+  clip-path: inset(0 0 100% 0); translate: 0 48px;
+  transition: clip-path 1.2s var(--ease-out), translate 1.2s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+html[data-anim="curtain"] .reveal.is-in { clip-path: inset(0 0 0 0); translate: 0 0; }
+html[data-anim="curtain"] .reveal .stagger > * {
+  clip-path: inset(100% 0 0 0); translate: 0 24px;
+  transition: clip-path 1s var(--ease-out), translate 1s var(--ease-out);
+  transition-delay: calc(var(--si, 0) * 110ms + 220ms);
+}
+html[data-anim="curtain"] .reveal.is-in .stagger > * { clip-path: inset(-20% -20% -20% -20%); translate: 0 0; }
+html[data-anim="curtain"] .split .w { overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+html[data-anim="curtain"] .split .wi {
+  display: inline-block; translate: 0 115%;
+  transition: translate 1.1s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms + 60ms);
+}
+html[data-anim="curtain"] .split.split-in .wi { translate: 0 0; }
+
+/* ---------- SPRING: things pop into place, cards tilt toward you ---------- */
+html[data-anim="spring"] .reveal {
+  opacity: 0; scale: .94; translate: 0 40px;
+  transition: opacity .6s ease, scale 1.1s var(--ease-pop), translate 1.1s var(--ease-pop);
+  transition-delay: var(--d, 0ms);
+}
+html[data-anim="spring"] .reveal.is-in { opacity: 1; scale: 1; translate: 0 0; }
+html[data-anim="spring"] .reveal .stagger > * {
+  opacity: 0; scale: .8; rotate: -3deg; translate: 0 26px;
+  transition: opacity .5s ease, scale .9s var(--ease-pop), rotate .9s var(--ease-pop), translate .9s var(--ease-pop);
+  transition-delay: calc(var(--si, 0) * 80ms + 180ms);
+}
+html[data-anim="spring"] .reveal.is-in .stagger > * { opacity: 1; scale: 1; rotate: 0deg; translate: 0 0; }
+html[data-anim="spring"] .split .wi {
+  display: inline-block; opacity: 0; scale: .3; translate: 0 .4em;
+  transition: opacity .4s ease, scale .9s var(--ease-pop), translate .9s var(--ease-pop);
+  transition-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+html[data-anim="spring"] .split.split-in .wi { opacity: 1; scale: 1; translate: 0 0; }
+html[data-anim="spring"] :is(.exp, .shot, .currently .covers) {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .5s var(--ease-pop), box-shadow .3s;
+}
+html[data-anim="spring"] .exp:hover { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
+
+/* ---------- PARALLAX: everything moves with your scroll ---------- */
+html[data-anim="parallax"] .reveal {
+  opacity: clamp(0, calc(var(--p, 1) * 1.8 - .1), 1);
+  translate: 0 calc((1 - var(--p, 1)) * 90px);
+}
+html[data-anim="parallax"] :is(.exp img, .shot img) { scale: calc(1.18 - var(--p, 1) * .18); transition: none; }
+html[data-anim="parallax"] .currently .covers { translate: 0 calc((1 - var(--p, 1)) * -50px); }
+html[data-anim="parallax"] .split .wi {
+  display: inline-block; opacity: 0; translate: 0 .5em;
+  transition: opacity .9s var(--ease-out), translate 1s var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms);
+}
+html[data-anim="parallax"] .split.split-in .wi { opacity: 1; translate: 0 0; }
+.scroll-bar {
+  position: fixed; left: 0; top: 0; z-index: 70; height: 2px; width: 100%;
+  transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); background: var(--accent); pointer-events: none;
+}
+html:not([data-anim="parallax"]) .scroll-bar { display: none; }
+
+/* ---------- DECODE: text resolves out of noise ---------- */
+html[data-anim="decode"] .reveal {
+  opacity: 0; transition: opacity .5s ease; transition-delay: var(--d, 0ms);
+}
+html[data-anim="decode"] .reveal.is-in { opacity: 1; }
+html[data-anim="decode"] .reveal .stagger > * { opacity: 0; transition: opacity .35s steps(3); transition-delay: calc(var(--si, 0) * 70ms + 120ms); }
+html[data-anim="decode"] .reveal.is-in .stagger > * { opacity: 1; }
+html[data-anim="decode"] .bio .lead::after, html[data-anim="decode"] .page-lead::after {
+  content: ""; display: inline-block; width: .5ch; height: .9em; margin-left: .15ch; vertical-align: -.08em;
+  background: var(--accent); animation: caret 1.05s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* Books on Home breathe in every style */
+html[data-motion="on"] .covers > .cover-front { animation: drift-a 6s ease-in-out infinite; }
+html[data-motion="on"] .covers > .cover-back { animation: drift-b 7.5s ease-in-out infinite; }
+@keyframes drift-a { 50% { translate: 0 -4px; } }
+@keyframes drift-b { 50% { translate: 0 3px; } }

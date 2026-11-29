@@ -1,0 +1,24 @@
+// Product concepts: ideas and use cases you've thought through.
+// Shown as a card row on Home (first 6) and in full on concepts.html.
+//
+// Copy this block for each concept:
+// {
+//   title: "Savings nudge for a payments app",       // short name
+//   problem: "People forget to save after payday.",    // one line: the problem or use case
+//   tag: "Fintech · Retention",                         // area · goal (optional)
+//   year: "2026",
+//   image: "assets/concepts/savings-nudge.png",         // landscape screenshot or sketch, ~1600x1000
+//   link: "https://…"                                   // write-up, prototype, Figma or live app ("" = no link)
+// }
+window.CONCEPTS_INTRO = "";
+
+window.CONCEPTS = [
+  {
+    title: "Allergen filter for Swiggy",
+    problem: "People with food allergies can't hide unsafe dishes, so many give up and cook instead.",
+    tag: "Food delivery · Trust",
+    year: "2026",
+    image: "assets/concepts/swiggy-allergen.jpg",
+    link: "https://athulya-cloud.github.io/swiggy-allergen-filter/"
+  }
+];

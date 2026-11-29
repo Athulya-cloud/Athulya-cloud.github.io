@@ -1,0 +1,146 @@
+/* =========================================================
+   MORE DARK LOOKS. Each sits on Calm's structure and owns
+   one signature move.
+
+   arcade      pixel headline with RGB split, scanlines, notched cards
+   darkroom    red safelight, work shown as film negatives
+   chalkboard  slate green, chalk type, hand-drawn boxes
+   deepsea     the page gets darker as you scroll, glowing edges
+   ========================================================= */
+
+/* ---------- ARCADE ---------- */
+[data-look="arcade"] {
+  color-scheme: dark; --scheme: dark;
+  --bg: #120d22; --text: #f1eaff; --text-soft: #cbc0ea; --text-muted: #9d90c6; --text-subtle: #6d6196;
+  --border: #2c2347; --panel: #1a1430; --frame: #221a3d; --underline-link: #4a3d78; --underline-nav: #ff5fd2;
+  --accent: #ff5fd2; --accent-2: #4ef2ff;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Silkscreen", ui-monospace, monospace;
+  --grass-1: #2a2050; --grass-2: #352863; --grass-3: #423178;
+}
+[data-look="arcade"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, #00000030 2px 3px);
+}
+[data-look="arcade"] .site-name { font-family: var(--font-display); font-size: 15px; font-weight: 400; }
+[data-look="arcade"] :is(.bio .lead, .page-lead) {
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 6vw, 44px); line-height: 1.12; letter-spacing: 0;
+  text-shadow: 2px 0 0 var(--accent), -2px 0 0 var(--accent-2);
+}
+[data-look="arcade"] .sec-title { font-family: var(--font-display); font-weight: 400; font-size: 13px; color: var(--accent-2); }
+[data-look="arcade"] .sec-title::after { height: 2px; background: repeating-linear-gradient(90deg, var(--border) 0 4px, transparent 4px 8px); }
+[data-look="arcade"] .nav a[aria-current="page"]::after { background: var(--accent); border-radius: 0; width: 6px; height: 6px; margin-left: -3px; }
+[data-look="arcade"] .exp, [data-look="arcade"] .shot {
+  border-radius: 0; box-shadow: none; background: var(--frame);
+  clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px));
+}
+[data-look="arcade"] .exp::after { border-radius: 0; box-shadow: inset 0 0 0 2px var(--border); }
+[data-look="arcade"] .exp:hover { transform: translateY(-3px); box-shadow: none; }
+[data-look="arcade"] .exp:hover::after { box-shadow: inset 0 0 0 2px var(--accent); }
+[data-look="arcade"] .exp-title { background: linear-gradient(to bottom, transparent, #120d22f0); }
+
+/* ---------- DARKROOM ---------- */
+[data-look="darkroom"] {
+  color-scheme: dark; --scheme: dark;
+  --bg: #120807; --text: #f4dcd4; --text-soft: #d8b8ae; --text-muted: #aa877d; --text-subtle: #76574f;
+  --border: #2e1a17; --panel: #1b0e0c; --frame: #0a0505; --underline-link: #5a3530; --underline-nav: #ff5a3c;
+  --accent: #ff5a3c;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Gloock", Georgia, serif;
+  --grass-1: #2a1512; --grass-2: #351a16; --grass-3: #42201b;
+}
+[data-look="darkroom"] body::before {
+  content: ""; position: fixed; left: 0; right: 0; top: -20vh; height: 80vh; z-index: 0; pointer-events: none;
+  background: radial-gradient(50% 55% at 50% 20%, #ff3c281f, transparent 70%);
+}
+[data-look="darkroom"] :is(.bio .lead, .page-lead) { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 7vw, 52px); line-height: 1; letter-spacing: -0.01em; }
+[data-look="darkroom"] .sec-title { font-family: var(--font-display); font-weight: 400; font-size: 17px; color: var(--text); }
+[data-look="darkroom"] .nav a[aria-current="page"]::after { background: var(--accent); }
+/* Signature: each project is a frame on a strip of film */
+[data-look="darkroom"] .exp {
+  border-radius: 2px; box-shadow: none;
+  background:
+    repeating-linear-gradient(90deg, #f4dcd440 0 7px, transparent 7px 15px) 4px 4px / calc(100% - 8px) 5px no-repeat,
+    repeating-linear-gradient(90deg, #f4dcd440 0 7px, transparent 7px 15px) 4px calc(100% - 4px) / calc(100% - 8px) 5px no-repeat,
+    var(--frame);
+}
+[data-look="darkroom"] .exp::after { display: none; }
+[data-look="darkroom"] .exp img { inset: 13px 0; height: calc(100% - 26px); filter: sepia(.6) hue-rotate(-25deg) saturate(1.6) brightness(1.15); transition: filter .5s; }
+[data-look="darkroom"] .exp:hover img { filter: none; }
+[data-look="darkroom"] .exp-title { bottom: 13px; background: linear-gradient(to bottom, transparent, #0a0505f0); }
+[data-look="darkroom"] .exp-arrow { bottom: 24px; }
+[data-look="darkroom"] .exp:hover { box-shadow: 0 0 0 1px #ff5a3c66, 0 0 30px -8px #ff5a3c66; }
+[data-look="darkroom"] .shot { border-radius: 2px; filter: sepia(.3) hue-rotate(-20deg); }
+
+/* ---------- CHALKBOARD ---------- */
+[data-look="chalkboard"] {
+  color-scheme: dark; --scheme: dark;
+  --bg: #1f2a25; --text: #f3f1e8; --text-soft: #d9d8ce; --text-muted: #a8aea1; --text-subtle: #7a8372;
+  --border: #ffffff21; --panel: #26332d; --frame: #2b3933; --underline-link: #ffffff52; --underline-nav: #f7d774;
+  --accent: #f7d774;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cabin Sketch", "Comic Sans MS", cursive;
+  --grass-1: #2c3a33; --grass-2: #34453c; --grass-3: #3e5146;
+}
+[data-look="chalkboard"] body {
+  background-image:
+    radial-gradient(40% 30% at 20% 15%, #ffffff0a, transparent 70%),
+    radial-gradient(35% 25% at 85% 55%, #ffffff08, transparent 70%),
+    radial-gradient(45% 30% at 40% 90%, #ffffff07, transparent 70%);
+  background-attachment: fixed;
+}
+[data-look="chalkboard"] .site-name { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+[data-look="chalkboard"] :is(.bio .lead, .page-lead) {
+  display: table; font-family: var(--font-display); font-weight: 700; font-size: clamp(38px, 7vw, 52px); line-height: 1.02; letter-spacing: 0;
+}
+/* Signature: a chalk scribble underlines the greeting, boxes look hand-drawn */
+[data-look="chalkboard"] :is(.bio .lead, .page-lead)::after {
+  content: ""; display: block; height: 12px; margin-top: 4px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'><path d='M2 8 C 60 2, 110 11, 170 6 S 260 3, 298 7' fill='none' stroke='%23f7d774' stroke-width='3' stroke-linecap='round' opacity='.9'/><path d='M10 10 C 80 6, 150 12, 290 8' fill='none' stroke='%23f7d774' stroke-width='1.5' stroke-linecap='round' opacity='.5'/></svg>") center / 100% 100% no-repeat;
+}
+[data-look="chalkboard"] .sec-title { font-family: var(--font-display); font-weight: 700; font-size: 19px; color: var(--text); }
+[data-look="chalkboard"] .sec-title::after {
+  height: 6px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 6' preserveAspectRatio='none'><path d='M1 3 Q 75 1, 150 4 T 299 3' fill='none' stroke='%23ffffff' stroke-opacity='.3' stroke-width='1.5'/></svg>") center / 100% 100% no-repeat;
+}
+[data-look="chalkboard"] .nav a[aria-current="page"]::after { background: var(--accent); }
+[data-look="chalkboard"] .exp, [data-look="chalkboard"] .shot {
+  border-radius: 255px 14px 225px 14px / 14px 225px 14px 255px;
+  box-shadow: 0 0 0 2px #f3f1e8b3; background: var(--frame);
+}
+[data-look="chalkboard"] .exp::after { display: none; }
+[data-look="chalkboard"] .exp:hover { transform: rotate(-.6deg) translateY(-2px); box-shadow: 0 0 0 2px var(--accent); }
+[data-look="chalkboard"] .exp-title { background: linear-gradient(to bottom, transparent, #1f2a25f0); }
+[data-look="chalkboard"] .currently .cover { box-shadow: 0 0 0 2px #f3f1e899; }
+
+/* ---------- DEEP SEA ---------- */
+[data-look="deepsea"] {
+  color-scheme: dark; --scheme: dark;
+  --bg: #031418; --text: #dff7f5; --text-soft: #acd6d2; --text-muted: #78a9a5; --text-subtle: #4c7975;
+  --border: #0f2e33; --panel: #072025; --frame: #0a272c; --underline-link: #22545a; --underline-nav: #5ef0d6;
+  --accent: #5ef0d6;
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, sans-serif;
+  --grass-1: #0b2a2f; --grass-2: #0e343a; --grass-3: #124047;
+}
+/* Signature: light from the surface fades as you scroll down */
+[data-look="deepsea"] body { background-image: linear-gradient(#0d4a50 0, #07272d 900px, transparent 1800px); background-repeat: no-repeat; }
+[data-look="deepsea"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 30%, #bff8ee 50%, transparent 51%),
+    radial-gradient(1px 1px at 68% 18%, #bff8ee 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 82% 64%, #bff8ee 50%, transparent 51%),
+    radial-gradient(1px 1px at 34% 78%, #bff8ee 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 52% 46%, #bff8ee 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 90%, #bff8ee 50%, transparent 51%);
+  background-size: 420px 420px;
+}
+html[data-look="deepsea"][data-motion="on"] body::after { animation: deepsea-snow 40s linear infinite; }
+@keyframes deepsea-snow { to { background-position: 0 420px; } }
+[data-look="deepsea"] :is(.bio .lead, .page-lead) { font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 6.4vw, 46px); line-height: 1.04; letter-spacing: -0.035em; }
+[data-look="deepsea"] .sec-title { color: var(--text-soft); font-weight: 500; }
+[data-look="deepsea"] .nav a[aria-current="page"]::after { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+[data-look="deepsea"] .exp { border-radius: 14px; box-shadow: inset 0 0 0 1px #5ef0d626; }
+[data-look="deepsea"] .exp:hover { box-shadow: inset 0 0 0 1px #5ef0d680, 0 0 34px -8px #5ef0d670; }
+[data-look="deepsea"] .exp-title { background: linear-gradient(to bottom, transparent, #031418f0); }
+[data-look="deepsea"] .shot { border-radius: 14px; box-shadow: inset 0 0 0 1px #5ef0d626; }

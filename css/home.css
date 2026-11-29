@@ -1,0 +1,197 @@
+/* =========================================================
+   HOME v2. The work is the focus:
+   a short line about you, then wide cards that show the real UI,
+   then work life as a timeline styled like the book list.
+   ========================================================= */
+
+/* ---------- Intro: one line, no repeated name ---------- */
+.bio .lead { margin: 0; }
+.bio .bio-intro { max-width: 52ch; margin-top: 14px; color: var(--text-muted); }
+[data-base="calm"] .bio .bio-intro { margin-top: 16px; }
+/* No headline: the intro line opens the page (option A without the headline) */
+html[data-look] .bio .bio-intro.is-solo { margin-top: 0; max-width: 56ch; color: var(--text-soft); font-size: 15px; line-height: 1.6; }
+
+/* ---------- Selected work: wider than the text column ---------- */
+main > section.work-focus { margin-top: 64px; }
+.work-focus {
+  --wide: min(1000px, calc(100vw - 32px));
+  width: var(--wide); margin-left: calc((100% - var(--wide)) / 2);
+}
+.work-focus .sec-title { color: var(--text); }
+.work-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+/* Selected work: colored 3:4 cards, the screen fills the card, one line of text.
+   Same in every look (no per-look overrides). */
+.sw-card {
+  position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; min-width: 0;
+  aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden;
+  background: var(--sw-bg, linear-gradient(160deg, #1d2b4f, #0f1424));
+  color: #eef0f5; text-decoration: none !important;
+}
+.sw-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* The caption sits in its own grid row, so the art can never reach it */
+.sw-cap { position: relative; z-index: 7; justify-self: stretch; padding: 22px 18px 16px; background: linear-gradient(transparent, #000c 60%); }
+.sw-title { margin: 0; color: #eef0f5; font-family: var(--font-display, var(--font-sans)); font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.sw-desc { margin: 2px 0 0; color: #c2c7d3; font-size: 14px; line-height: 1.4; }
+
+/* Phone GIF: sized to the card so it never reaches the caption */
+.sw-phone {
+  display: block; max-width: 82%; max-height: calc(100% - 36px); width: auto; height: auto;
+  border-radius: 10px; box-shadow: 0 30px 50px -20px #000c;
+  transform: translateY(6px); transition: transform .4s var(--ease-page);
+}
+.sw-card:hover .sw-phone { transform: translateY(0) scale(1.03); }
+
+/* Mac frame: shadow on the outer box, clipping on the screen */
+.mac { position: relative; width: 88%; border-radius: 12px; box-shadow: 0 34px 54px -22px #000; transform: translateY(6px); transition: transform .4s var(--ease-page); }
+.mac::after { content: ""; position: absolute; inset: 0; z-index: 6; border-radius: 12px; box-shadow: inset 0 0 0 1px #ffffff24; pointer-events: none; }
+.sw-card:hover .mac { transform: translateY(0); }
+.mac-screen { position: relative; aspect-ratio: 16 / 10.5; border-radius: 12px; overflow: hidden; clip-path: inset(0 round 12px); isolation: isolate; background: #0b0d12; }
+.mac-bar { position: absolute; inset: 0 0 auto 0; z-index: 5; height: 16px; display: flex; gap: 5px; align-items: center; padding: 0 8px; background: #00000066; backdrop-filter: blur(6px); }
+.mac-bar i { width: 6px; height: 6px; border-radius: 50%; background: #ffffff38; }
+.mac-screen img { display: block; }
+.desk { position: absolute; inset: 0; background: radial-gradient(60% 70% at 20% 10%, #3a4f8f, transparent 70%), radial-gradient(60% 70% at 90% 100%, #24506b, transparent 70%), #141b33; }
+.brk { position: absolute; inset: 0; z-index: 4; background: #000; }
+.brk :is(img, video) { position: absolute; inset: 16px 0 0; width: 100%; height: calc(100% - 16px); object-fit: contain; }
+
+/* Thoughtcrumbs: pill, "What got done?", then the journal slides up. 9s loop. */
+.pill { position: absolute; left: 50%; top: 22%; width: 62%; translate: -50% 0; border-radius: 99px; box-shadow: 0 10px 24px -8px #000c; }
+.tcwin { position: absolute; left: 7%; right: 7%; top: 18%; bottom: -10%; border-radius: 7px 7px 0 0; overflow: hidden; box-shadow: 0 0 0 1px #ffffff1c, 0 -10px 40px -10px #000; }
+.tcwin img { width: 100%; }
+.seq .p1 { animation: sw-p1 9s infinite; }
+.seq .p2 { animation: sw-p2 9s infinite; opacity: 0; }
+.seq .tcwin { animation: sw-win 9s infinite cubic-bezier(.2, .8, .2, 1); }
+@keyframes sw-p1  { 0%, 30% { opacity: 1; transform: none; } 34%, 100% { opacity: 0; transform: scale(.96); } }
+@keyframes sw-p2  { 0%, 30% { opacity: 0; transform: scale(.96); } 34%, 52% { opacity: 1; transform: none; } 58%, 100% { opacity: 0; transform: translateY(-30%) scale(.9); } }
+@keyframes sw-win { 0%, 54% { opacity: 0; transform: translateY(40%); } 62%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: translateY(6%); } }
+@media (prefers-reduced-motion: reduce) {
+  .seq .p1, .seq .p2 { animation: none; opacity: 0; }
+  .seq .tcwin { animation: none; opacity: 1; }
+  .sw-phone, .mac { transition: none; }
+}
+@media (max-width: 760px) {
+  .work-cards { grid-template-columns: 1fr; }
+  .sw-card { width: 100%; max-width: 440px; margin-inline: auto; }
+}
+
+/* ---------- Work life: book-list timeline with logos ---------- */
+.job-list .book { display: block; padding: 0; }
+.job > summary { list-style: none; cursor: pointer; }
+.job > summary::-webkit-details-marker { display: none; }
+.job-logo {
+  width: 34px; height: 34px; padding: 4px; border-radius: 8px; object-fit: contain;
+  background: #fff; box-shadow: none;
+}
+.job-mono {
+  display: grid; place-items: center; padding: 0;
+  background: var(--frame); color: var(--text); font-weight: 600; font-size: 14px;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.job .book-title { transition: color .2s; }
+.job > summary:hover .book-title { color: var(--accent); }
+.job .book-date { display: inline-flex; align-items: center; gap: 8px; }
+.job .book-date::after {
+  content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  rotate: 45deg; translate: 0 -2px; transition: rotate .25s var(--ease-page);
+}
+.job[open] .book-date::after { rotate: 225deg; translate: 0 1px; }
+.job-text { max-width: 62ch; margin: -2px 0 0; padding: 0 0 14px 48px; color: var(--text-muted); font-size: 13.5px; }
+.job-points { list-style: disc; padding-left: 66px; display: grid; gap: 6px; }
+.job-points strong { color: var(--text); font-weight: 600; }
+@media (max-width: 600px) {
+  .job-points { padding-left: 18px; }
+  .job .book-main { display: flex; flex-direction: column; }
+  .job-text { padding-left: 0; }
+}
+
+/* ---------- Work page: problem and why ---------- */
+.case-story { margin: 14px 0 0; }
+.case-story dt { color: var(--text-subtle); font-size: 12px; font-weight: 500; }
+.case-story dd { margin: 2px 0 12px; color: var(--text-soft); }
+.case-story dd:last-child { margin-bottom: 0; }
+.case--text { grid-template-columns: 1fr; }
+.case--text .case-body { max-width: 60ch; }
+.case { scroll-margin-top: 40px; }
+.case:target .case-title { color: var(--accent); }
+
+/* ---------- Canvas, now dark ---------- */
+[data-look="canvas"] {
+  color-scheme: dark; --scheme: dark;
+  --bg: #111317; --text: #e9ecf2; --text-soft: #bcc2cf; --text-muted: #8c94a5; --text-subtle: #5f6778;
+  --border: #262a33; --panel: #171a20; --frame: #1d2129; --underline-link: #3a404c; --underline-nav: #6e8cff;
+  --accent: #6e8cff;
+  --grass-1: #1d222b; --grass-2: #242a35; --grass-3: #2c3340;
+}
+[data-look="canvas"] body { background-image: radial-gradient(#2a2f39 1px, transparent 1.3px); }
+[data-look="canvas"] :is(main > section, .page-head, .contact)::before { color: #fff; }
+[data-look="canvas"] main > section:has(#jobs) { --cmp: "workLife"; }
+.case-thumb img { object-fit: contain; object-position: center; background: var(--frame); }
+
+/* Demo videos (smaller than GIFs) behave like images */
+.lb-figure video.lb-img[hidden], .lb-figure img.lb-img[hidden] { display: none; }
+
+/* ---------- Currently: no panel, covers on the right, same in every look ---------- */
+html[data-look] #currently .currently {
+  justify-content: space-between; align-items: center; gap: 30px;
+  padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; rotate: none;
+  --text: unset; --text-soft: unset; --text-muted: unset; --text-subtle: unset; --border: unset;
+  color: var(--text);
+}
+html[data-look] #currently .currently::before, html[data-look] #currently .currently::after { content: none; }
+#currently .nowrap { white-space: nowrap; }
+html[data-look] #currently .covers { margin: 10px 12px 10px 0; }
+html[data-look] #currently .currently-title { color: var(--text-muted); font-size: 14px; font-weight: 400; margin-bottom: 6px; }
+html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; margin-top: 0; }
+@media (max-width: 600px) {
+  html[data-look] #currently .currently { flex-direction: column; align-items: flex-start; gap: 18px; }
+  html[data-look] #currently .covers { align-self: flex-end; }
+  html[data-look] #currently .currently-row { font-size: 16px; }
+}
+
+/* ---------- Product concepts: one concept shows as a wide card ---------- */
+.concepts-row.is-single { display: block; overflow: visible; margin: 0; padding: 0; }
+.cc-wide { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: center; color: inherit; text-decoration: none !important; background-image: none !important; }
+.cc-wide-media { aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #ffffff14, 0 18px 36px -18px #000; }
+.cc-wide-media img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease-page); }
+.cc-wide:hover .cc-wide-media img { scale: 1.03; }
+.cc-wide-meta { color: var(--text-subtle); font-size: 12.5px; }
+.cc-wide-title { margin: 4px 0 6px; color: var(--text); font-family: var(--font-display, var(--font-sans)); font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.cc-wide-problem { margin: 0; color: var(--text-muted); font-size: 14.5px; max-width: 40ch; }
+.cc-wide-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--text); font-size: 14px; border-bottom: 1px solid color-mix(in srgb, var(--text) 30%, transparent); }
+.cc-wide:hover .cc-wide-cta { border-color: var(--text); }
+@media (max-width: 600px) { .cc-wide { grid-template-columns: 1fr; gap: 14px; } }
+
+/* Work page: the page head already draws a line, so the first project skips its own */
+.case-list > .case:first-child { border-top: 0; }
+
+/* ---------- Background: Midnight black + Grain texture + cursor glow (layout stays Pinboard) ---------- */
+[data-look="pinboard"] { --bg: #000000; --panel: #0e0e10; --frame: #121214; --border: #222226; }
+[data-look="pinboard"] body { background: #000000; background-image: none; }
+[data-look="pinboard"] body::before {
+  content: ""; position: fixed; inset: -50%; z-index: 40; pointer-events: none; opacity: .08;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+[data-look="pinboard"] .spotlight { background: radial-gradient(560px circle at var(--sx, 50%) var(--sy, -30%), #8fb3ff17, transparent 62%); }
+
+/* ---------- Work page: plain story, no labels or pills (DESIGN.md) ---------- */
+.case-story-text { margin: 10px 0 0; color: var(--text-soft); max-width: 52ch; }
+.case-built { margin: 10px 0 0; color: var(--text-subtle); font-size: 13px; }
+.case-links--plain { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
+.case-links--plain a { color: var(--text); font-size: 14px; }
+.case-more { list-style: none; padding: 56px 0 0; border: 0; }
+.case-more .sec-title { margin: 0 0 8px; }
+.case-rows { list-style: none; margin: 0; padding: 0; }
+.case-row { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid var(--border); min-height: 44px; }
+.case-row:last-child { border-bottom: 1px solid var(--border); }
+.case-row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.case-row-title { color: var(--text); font-weight: 500; font-size: 16px; }
+.case-row-desc { color: var(--text-muted); font-size: 14px; }
+.case-row-links { display: flex; gap: 14px; margin-top: 4px; font-size: 13.5px; }
+.case-row-links a { color: var(--text-soft); }
+.case-row-year { flex: none; color: var(--text-subtle); font-size: 13px; padding-top: 2px; font-variant-numeric: tabular-nums; }
+
+/* ---------- No taglines (DESIGN.md): layout carries the meaning ---------- */
+.sw-cap { padding: 22px 18px 18px; }
+.cc-wide-arrow { display: inline-flex; vertical-align: 0.1em; margin-left: 2px; color: var(--text-muted); transition: transform .25s var(--ease-page), color .2s; }
+.cc-wide:hover .cc-wide-arrow { color: var(--text); transform: translate(2px, -2px); }
+.cc-wide-title { margin-top: 0; }
