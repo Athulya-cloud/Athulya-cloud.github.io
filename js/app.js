@@ -427,7 +427,9 @@
         ' <span class="hr-co">' + esc(r.company) + '</span></h3><span class="hr-dates">' + esc(r.dates || "") + "</span></div>" +
         (r.line ? '<p class="hr-line">' + esc(r.line) + "</p>" : "") +
         (r.points && r.points.length ? '<ul class="hr-points">' + r.points.map(function (pt) {
-          return '<li><details class="hr-pt"><summary>' + esc(pt.k) + '</summary><p>' + esc(pt.t) + "</p></details></li>";
+          var parts = String(pt.t).split(/(?<=\.)\s+/), first = parts.shift(), rest = parts.join(" ");
+          return '<li><details class="hr-pt"><summary><strong>' + esc(pt.k) + '</strong><span>' + esc(first) + "</span></summary>" +
+            (rest ? "<p>" + esc(rest) + "</p>" : "") + "</details></li>";
         }).join("") + "</ul>" : "") + "</div></li>";
     }).join("");
   }

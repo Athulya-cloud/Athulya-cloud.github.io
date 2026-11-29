@@ -305,12 +305,11 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 .rail-main .concept-problem { max-width: 60ch; }
 .rail-main .sec-title, [data-look="pinboard"] .rail-main .sec-title { margin: 0 0 16px; color: var(--text-subtle); font-size: 13px; font-weight: 500; }
 
-/* Home Experience: role sections, one line each, click to open */
-.hr-points { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
-.hr-pt summary { display: flex; align-items: flex-start; gap: 10px; padding: 4px 0; color: var(--text); font-size: 14px; cursor: pointer; list-style: none; }
+/* Home Experience: role sections, first line shown, click to read the rest */
+.hr-points { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.hr-pt summary { display: block; cursor: pointer; list-style: none; font-size: 14px; line-height: 1.55; }
 .hr-pt summary::-webkit-details-marker { display: none; }
-.hr-pt summary::before { content: ""; flex: none; width: 6px; height: 6px; margin: 7px 2px 0 0; border-right: 1.5px solid var(--text-muted); border-bottom: 1.5px solid var(--text-muted); transform: rotate(-45deg); transition: transform .2s ease; }
-.hr-pt[open] summary::before { transform: rotate(45deg); margin-top: 5px; }
-.hr-pt summary:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.hr-pt p { margin: 2px 0 10px 18px; max-width: 62ch; color: var(--text-muted); font-size: 14px; line-height: 1.6; }
-@media (prefers-reduced-motion: reduce) { .hr-pt summary::before { transition: none; } }
+.hr-pt summary strong { display: block; color: var(--text); font-weight: 600; }
+.hr-pt summary span { color: var(--text-muted); }
+.hr-pt summary:hover span { color: var(--text); }
+.hr-pt p { margin: 4px 0 0; max-width: 62ch; color: var(--text-muted); font-size: 14px; line-height: 1.55; }

@@ -18,7 +18,7 @@ window.WORK_LIFE = [
     dates: "Nov 2025 – Now",
     text: "",
     // highlights: not shown now (Home and Work life both show points).
-    line: "Built an AI pipeline that took tutorials from one every 5 days to 40 in 63 days.",
+    line: "",
     highlights: [
       "Built an AI pipeline that turns one app build into ready-to-publish tutorials. Output went from one post every 5 days to 40 in 63 days.",
       "Tested ToolJet 4.0 before launch and logged 36 bugs, 7 of them critical or high.",
