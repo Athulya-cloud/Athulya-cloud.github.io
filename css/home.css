@@ -212,9 +212,6 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 .ha-foot { margin-top: auto; display: grid; gap: 14px; }
 .ha-foot .head-socials { position: static; }
 .ha-foot .mail-pop { left: -6px; right: auto; top: auto; bottom: 30px; }
-.ha-pages { display: flex; gap: 14px; font-size: 13px; }
-.ha-pages a { color: var(--text-muted); }
-.ha-pages a:hover { color: var(--text); }
 .home-main { padding: 64px 0 96px; display: grid; gap: 72px; min-width: 0; }
 .home-main > section { scroll-margin-top: 24px; margin: 0 !important; padding: 0 !important; }
 #currently { margin: 0; padding: 0; }
@@ -265,3 +262,12 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 .hg-card:hover .hg-art.is-trio > .hg-ph-1 { translate: -160% -46%; }
 .hg-card:hover .hg-art.is-trio > .hg-ph-2 { translate: -50% -53%; }
 .hg-card:hover .hg-art.is-trio > .hg-ph-3 { translate: 60% -46%; }
+
+/* Page links sit in the section header, right side */
+.home-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 16px; }
+.home-head .home-label { margin: 0; }
+.home-more { display: flex; gap: 18px; font-size: 13px; }
+.home-more a { color: var(--text-muted); text-decoration: none !important; background-image: none !important; }
+.home-more a::after { content: "\2192"; display: inline-block; margin-left: 5px; transition: translate .25s var(--ease-page); }
+.home-more a:hover { color: var(--text); }
+.home-more a:hover::after { translate: 3px 0; }

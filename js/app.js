@@ -375,7 +375,6 @@
     var el = $("home-aside");
     if (!el) return;
     var sections = [["work", "Work"], ["experience", "Experience"], ["reading", "Reading"], ["play", "Play"]];
-    var pages = [["work.html", "All work"], ["concepts.html", "Concepts"], ["books.html", "Books"]];
     el.innerHTML =
       '<h1 class="ha-name">' + esc(SITE.name || "") + "</h1>" +
       (SITE.role ? '<p class="ha-role">' + esc(SITE.role) + "</p>" : "") +
@@ -383,9 +382,7 @@
       '<nav class="ha-nav" aria-label="Sections"><ul>' + sections.map(function (s) {
         return '<li><a href="#' + s[0] + '" data-spy="' + s[0] + '">' + s[1] + "</a></li>";
       }).join("") + "</ul></nav>" +
-      '<div class="ha-foot">' + socialsHTML() +
-        '<nav class="ha-pages" aria-label="Pages">' + pages.map(function (p) { return '<a href="' + p[0] + '">' + p[1] + "</a>"; }).join("") + "</nav>" +
-      "</div>";
+      '<div class="ha-foot">' + socialsHTML() + "</div>";
     // Highlight the section in view.
     var links = [].slice.call(el.querySelectorAll("[data-spy]"));
     function mark(id) { links.forEach(function (l) { if (l.getAttribute("data-spy") === id) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current"); }); }

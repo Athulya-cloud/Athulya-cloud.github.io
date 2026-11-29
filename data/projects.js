@@ -83,38 +83,6 @@ window.PROJECTS = [
     experiment: true
   },
   {
-    title: "RAG Health Chatbot",
-    year: "2026",
-    kind: "AI agent",
-    description: "A chatbot that answers doctors' questions from patient records.",
-    problem: "Doctors lose time digging through patient records for one answer.",
-    why: "I wanted to see if AI could find the right record and keep the answer short.",
-    stack: ["Python", "Azure AI Foundry", "TiDB", "MCP", "Streamlit"],
-    github: "https://github.com/Athulya-cloud/health-chatbot-rag-mcp",
-    app: "",
-    store: "",
-    website: "",
-    media: "",
-    screenshots: [],
-    experiment: false
-  },
-  {
-    title: "Microservices Monitoring",
-    year: "2025",
-    kind: "Observability",
-    description: "One dashboard to check if your services are healthy.",
-    problem: "When a service breaks, teams often find out late.",
-    why: "I wanted one simple place to see the health of every service.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "Streamlit", "Docker"],
-    github: "https://github.com/Athulya-cloud/micro-monitoring-mvp",
-    app: "",
-    store: "",
-    website: "",
-    media: "",
-    screenshots: [],
-    experiment: false
-  },
-  {
     title: "Brain Tumor Classification",
     year: "2024",
     kind: "Deep learning",
