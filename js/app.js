@@ -475,8 +475,8 @@
           '<img src="' + esc(thumbSrc(s)) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>';
       }).join("") + "</div>" : "";
       var story = [p.problem, p.why].filter(Boolean).join(" ");
-      return '<li class="case" id="' + slug(p.title) + '">' +
-        '<div class="case-media">' +
+      return '<li class="case" id="' + slug(p.title) + '" data-rail="' + esc(p.title) + '">' +
+        '<div class="case-media" style="--case-bg:' + esc(p.bg || "#15151a") + '">' +
           '<button type="button" class="case-shot" data-project="' + i + '" data-index="0" aria-label="Open ' + esc(p.title) + ' screenshots">' +
             mediaTag(lead, (shots[0] && shots[0].caption) || p.title, ' loading="lazy" decoding="async" referrerpolicy="no-referrer"') + "</button>" +
           thumbs +
@@ -487,7 +487,7 @@
           (links ? '<p class="case-links case-links--plain">' + links + "</p>" : "") +
         "</div></li>";
     }).join("") +
-    (others.length ? '<li class="case-more"><h2 class="sec-title">Other projects</h2><ul class="case-rows">' + others.map(function (p) {
+    (others.length ? '<li class="case-more" id="other-projects" data-rail="Other projects"><h2 class="sec-title">Other projects</h2><ul class="case-rows">' + others.map(function (p) {
       var links = linksFor(p);
       return '<li class="case-row" id="' + slug(p.title) + '">' +
         '<div class="case-row-main"><span class="case-row-title">' + esc(p.title) + "</span>" +
@@ -503,6 +503,31 @@
       var items = (p.screenshots && p.screenshots.length) ? p.screenshots : [{ src: p.media, caption: p.title }];
       openLightbox(items, +b.getAttribute("data-index"), b);
     });
+  }
+
+  // ---------- inner pages: index rail (left column like Home) ----------
+  function renderRail() {
+    var el = $("rail");
+    if (!el) return;
+    var titles = { work: "Work", concepts: "Product concepts", books: "Books", "work-life": "Work life" };
+    var items = [].slice.call(document.querySelectorAll("main [data-rail][id]"));
+    el.innerHTML =
+      '<a class="ha-back" href="index.html"><span aria-hidden="true">\u2190</span> ' + esc(SITE.name || "Home") + "</a>" +
+      '<h1 class="ha-name rail-title">' + esc(titles[page] || "") + "</h1>" +
+      (items.length > 1 ? '<nav class="ha-nav" aria-label="On this page"><ul>' + items.map(function (it) {
+        return '<li><a href="#' + it.id + '" data-spy="' + it.id + '">' + esc(it.getAttribute("data-rail")) + "</a></li>";
+      }).join("") + "</ul></nav>" : "") +
+      '<div class="ha-foot">' + socialsHTML() + "</div>";
+    var links = [].slice.call(el.querySelectorAll("[data-spy]"));
+    if (!links.length) return;
+    function mark(id) { links.forEach(function (l) { if (l.getAttribute("data-spy") === id) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current"); }); }
+    mark(items[0].id);
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
+      }, { rootMargin: "-35% 0px -60% 0px" });
+      items.forEach(function (t) { io.observe(t); });
+    }
   }
 
   // ---------- product concepts ----------
@@ -788,6 +813,7 @@
   if (page === "work") renderWork();
   if (page === "work-life") renderWorkLife();
   if (page === "books") renderBooks();
+  renderRail();
   wireMail();   // after every page renders its socials (header or home sidebar)
   startClock();
   startReveal();

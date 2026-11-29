@@ -271,3 +271,36 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 .home-more a::after { content: "\2192"; display: inline-block; margin-left: 5px; transition: translate .25s var(--ease-page); }
 .home-more a:hover { color: var(--text); }
 .home-more a:hover::after { translate: 3px 0; }
+
+/* ---------- Inner pages: index rail (same grid as Home) ---------- */
+.ha-back { display: inline-flex; gap: 8px; margin: 0 0 20px; color: var(--text-muted); font-size: 14px; text-decoration: none !important; background-image: none !important; }
+.ha-back:hover { color: var(--text); }
+.rail-title { margin-bottom: 36px; }
+.rail-main { padding: 64px 0 96px; min-width: 0; }
+.rail ~ .contact { display: none; }
+/* Work: one project per row, media on the project's colour (same as Home cards) */
+.rail-main .case-list { display: grid; gap: 80px; }
+.rail-main .case { display: block; padding: 0; border: 0; }
+.rail-main .case-shot { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; background: var(--case-bg, #15151a); box-shadow: none; }
+.rail-main .case-shot > :is(img, video) { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 84%; max-height: 84%; border-radius: 6px; object-fit: contain; box-shadow: 0 18px 36px -16px #000, 0 0 0 1px #ffffff14; }
+.rail-main .case-shot:hover img { scale: 1; }
+.rail-main .case-thumbs { margin-top: 10px; }
+.rail-main .case-thumb { width: 88px; aspect-ratio: 16 / 10; background: var(--case-bg, #15151a); }
+.rail-main .case-thumb img { object-fit: contain; padding: 4px; }
+.rail-main .case-body { margin-top: 18px; }
+.rail-main .case-title, [data-base="calm"] .rail-main .case-title { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.rail-main .case-story-text { max-width: 60ch; }
+.rail-main .case-more { padding: 0; }
+.rail-main .case-list > .case:last-child { border: 0; }
+@media (max-width: 860px) {
+  .rail-main { padding-top: 40px; }
+  .rail-title { margin-bottom: 20px; }
+  .rail-main .case-list { gap: 56px; }
+}
+/* Concepts and section labels on rail pages match Work and Home */
+.rail-main .concepts-grid { grid-template-columns: minmax(0, 1fr); gap: 80px; }
+.rail-main .concept-media { aspect-ratio: 16 / 10; border-radius: 14px; }
+.rail-main .concept-media img { object-position: center; }
+.rail-main .concept-title { margin: 18px 0 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.rail-main .concept-problem { max-width: 60ch; }
+.rail-main .sec-title, [data-look="pinboard"] .rail-main .sec-title { margin: 0 0 16px; color: var(--text-subtle); font-size: 13px; font-weight: 500; }
