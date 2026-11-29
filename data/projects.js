@@ -50,7 +50,7 @@ window.PROJECTS = [
     frame: "mac-seq",
     bg: "linear-gradient(160deg, #1d2b4f, #0f1424)",
     short: "Focus timer + thought journal.",
-    thumb: "assets/projects/ui/thoughtcrumbs-ui.png",   // home shows the still UI; the Work page plays the demo
+    thumb: "assets/projects/ui/thoughtcrumbs-ui.png",   // still frame, used where a video can't play
     screenshots: [
       { src: "assets/projects/ui/thoughtcrumbs.mp4", poster: "assets/projects/ui/thoughtcrumbs-poster.jpg", caption: "Focus Pill and Thoughtcrumbs in use." },
       { src: "assets/projects/ui/pill-focus.png", caption: "Focus Pill: one task, one timer." },

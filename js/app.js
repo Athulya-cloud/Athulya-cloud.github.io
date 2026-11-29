@@ -403,15 +403,17 @@
     if (!el) return;
     // Case studies first, then projects that have a screen to show. Adding either adds a card.
     var items = (window.CONCEPTS || []).filter(function (c) { return c.image; }).map(function (c) {
-      return { title: c.title, href: c.link, ext: !!c.link, src: c.image, bg: c.bg, full: true };
+      return { title: c.title, href: c.link, ext: !!c.link, src: c.image, screens: c.screens, bg: c.bg, full: !c.screens };
     }).concat(PROJECTS.filter(function (p) { return p.media; }).map(function (p) {
-      return { title: p.title, href: "work.html#" + slug(p.title), ext: false, src: p.thumb || p.media, bg: p.bg, full: false };
+      return { title: p.title, href: "work.html#" + slug(p.title), ext: false, src: p.media, bg: p.bg, full: false };
     }));
     el.innerHTML = items.map(function (it) {
       var attrs = it.href ? ' href="' + esc(it.href) + '"' + (it.ext ? ' target="_blank" rel="noopener"' : "") : "";
       return "<a class=\"hg-card\"" + attrs + ">" +
-        '<div class="hg-art' + (it.full ? " is-full" : "") + '" style="--hg-bg:' + esc(it.bg || "#15151a") + '">' +
-          mediaTag(it.src, it.title, ' loading="lazy" decoding="async"') + "</div>" +
+        '<div class="hg-art' + (it.full ? " is-full" : "") + (it.screens ? " is-trio" : "") + '" style="--hg-bg:' + esc(it.bg || "#15151a") + '">' +
+          (it.screens ? it.screens.slice(0, 3).map(function (s, k) {
+            return '<img class="hg-ph hg-ph-' + (k + 1) + '" src="' + esc(s) + '" alt="' + (k === 1 ? esc(it.title) : "") + '" loading="lazy" decoding="async">';
+          }).join("") : mediaTag(it.src, it.title, ' loading="lazy" decoding="async"')) + "</div>" +
         '<h3 class="hg-title">' + esc(it.title) + (it.ext ? ' <span class="hg-ext" aria-hidden="true">' + ARROW_UR + "</span>" : "") + "</h3></a>";
     }).join("");
   }

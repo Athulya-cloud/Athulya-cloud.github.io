@@ -18,7 +18,8 @@ window.CONCEPTS = [
     problem: "People with food allergies can't hide unsafe dishes, so many give up and cook instead.",
     tag: "Food delivery · Trust",
     year: "2026",
-    image: "assets/concepts/swiggy-allergen.jpg",
+    image: "assets/concepts/swiggy-allergen.jpg",           // Concepts page
+    screens: ["assets/projects/swiggy/f1.jpg", "assets/projects/swiggy/f6.jpg", "assets/projects/swiggy/f3.jpg"],   // Home card: left, middle (raised), right
     bg: "linear-gradient(160deg, #3a200e, #1a100a)",   // Home card background
     link: "https://athulya-cloud.github.io/swiggy-allergen-filter/"
   }
