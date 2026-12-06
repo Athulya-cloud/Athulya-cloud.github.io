@@ -23,6 +23,13 @@
   <link rel="stylesheet" href="css/looks-playful.css?v=1130a">
   <link rel="stylesheet" href="css/looks-dark-extra.css?v=1130a">
   <link rel="stylesheet" href="css/home.css?v=1130a">
+  <script>
+    // Vercel Web Analytics: only on the Vercel address (GitHub Pages has no /_vercel route)
+    if (/\.vercel\.app$/.test(location.hostname)) {
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s);
+    }
+  </script>
 </head>
 <body data-page="books">
   <a class="skip" href="#main">Skip to content</a>
