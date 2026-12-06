@@ -305,11 +305,9 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 .rail-main .concept-problem { max-width: 60ch; }
 .rail-main .sec-title, [data-look="pinboard"] .rail-main .sec-title { margin: 0 0 16px; color: var(--text-subtle); font-size: 13px; font-weight: 500; }
 
-/* Home Experience: role sections, first line shown, click to read the rest */
-.hr-points { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
-.hr-pt summary { display: block; cursor: pointer; list-style: none; font-size: 14px; line-height: 1.55; }
-.hr-pt summary::-webkit-details-marker { display: none; }
-.hr-pt summary strong { display: block; color: var(--text); font-weight: 600; }
-.hr-pt summary span { color: var(--text-muted); }
-.hr-pt summary:hover span { color: var(--text); }
-.hr-pt p { margin: 4px 0 0; max-width: 62ch; color: var(--text-muted); font-size: 14px; line-height: 1.55; }
+/* Home Experience: full role sections */
+.hr-points { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.hr-pt { font-size: 14px; line-height: 1.6; }
+.hr-pt strong { display: block; color: var(--text); font-weight: 600; }
+.hr-pt p { margin: 2px 0 0; max-width: 64ch; color: var(--text-muted); }
+.hr-line { line-height: 1.6; max-width: 64ch; }
