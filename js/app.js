@@ -365,7 +365,7 @@
   // Work life bullets: [{ k, t }] -> <ul>
   function jobPoints(r, cls, short) {
     var items = short && r.highlights && r.highlights.length ? r.highlights.map(esc) : (r.points || []).map(function (p) {
-      return p.t ? (p.k ? "<strong>" + esc(p.k) + "</strong><br>" : "") + esc(p.t) : esc(p);
+      return p.t ? (p.k ? "<strong>" + esc(p.k) + ":</strong> " : "") + esc(p.t) : esc(p);
     });
     if (!items.length) return "";
     return '<ul class="' + cls + '">' + items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
@@ -423,11 +423,14 @@
     el.innerHTML = (window.WORK_LIFE || []).map(function (r) {
       var logo = r.logo ? '<span class="hr-logo"><img src="' + esc(r.logo) + '" alt="" loading="lazy"></span>' :
         '<span class="hr-logo is-mono" aria-hidden="true">' + esc((r.company || "?").charAt(0)) + "</span>";
+      var href = r.url ? ' href="' + esc(r.url) + '" target="_blank" rel="noopener"' : "";
+      if (r.url) logo = '<a class="hr-logo-link"' + href + ' tabindex="-1" aria-hidden="true">' + logo + "</a>";
+      var co = r.url ? '<a class="hr-co-link"' + href + ">" + esc(r.company) + ' <span class="hr-co-arr" aria-hidden="true">\u2197</span></a>' : esc(r.company);
       return "<li>" + logo + '<div class="hr-body"><div class="hr-head"><h3 class="hr-title">' + esc(r.role) +
-        ' <span class="hr-co">' + esc(r.company) + '</span></h3><span class="hr-dates">' + esc(r.dates || "") + "</span></div>" +
+        ' <span class="hr-co">' + co + '</span></h3><span class="hr-dates">' + esc(r.dates || "") + "</span></div>" +
         (r.text ? '<p class="hr-line">' + esc(r.text) + "</p>" : (r.line ? '<p class="hr-line">' + esc(r.line) + "</p>" : "")) +
         (r.points && r.points.length ? '<ul class="hr-points">' + r.points.map(function (pt) {
-          return '<li class="hr-pt"><strong>' + esc(pt.k) + "</strong><p>" + esc(pt.t) + "</p></li>";
+          return '<li class="hr-pt"><strong>' + esc(pt.k) + ":</strong> <p>" + esc(pt.t) + "</p></li>";
         }).join("") + "</ul>" : "") + "</div></li>";
     }).join("");
   }

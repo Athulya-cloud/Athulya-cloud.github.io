@@ -237,6 +237,12 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 .hr-head { display: flex; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; }
 .hr-title { margin: 0; color: var(--text); font-size: 15px; font-weight: 600; }
 .hr-co { color: var(--text-muted); font-weight: 400; }
+.hr-logo-link { display: block; border-radius: 7px; transition: opacity .15s; }
+.hr-logo-link:hover { opacity: .8; }
+.hr-co-link { color: inherit; text-decoration: none; background-image: none !important; border-bottom: 1px dotted currentColor; transition: color .15s, border-color .15s; }
+.hr-co-link:hover { color: var(--text); border-bottom-style: solid; }
+.hr-co-arr { display: inline-block; font-size: .85em; opacity: .6; transition: transform .15s, opacity .15s; }
+.hr-co-link:hover .hr-co-arr { opacity: 1; transform: translate(1px, -1px); }
 .hr-dates { color: var(--text-subtle); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .hr-line { margin: 3px 0 0; color: var(--text-muted); font-size: 14px; }
 
@@ -308,6 +314,6 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 /* Home Experience: full role sections */
 .hr-points { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
 .hr-pt { font-size: 14px; line-height: 1.6; }
-.hr-pt strong { display: block; color: var(--text); font-weight: 600; }
-.hr-pt p { margin: 2px 0 0; max-width: 64ch; color: var(--text-muted); }
+.hr-pt strong { display: inline; color: var(--text); font-weight: 600; }
+.hr-pt p { display: inline; margin: 0; max-width: 64ch; color: var(--text-muted); }
 .hr-line { line-height: 1.6; max-width: 64ch; }

@@ -3,15 +3,15 @@
 window.SITE = {
   name: "Athulya R",
   firstName: "Athulya",
-  role: "DevRel Engineer · Product · Growth · Builder",
+  role: "Product Marketing · Engineer",
 
   // Home opens with this line instead of repeating your name (the header already shows it).
   headline: "",   // "" = no big headline; the intro line opens the page
-  intro: "I'm a DevRel Engineer at ToolJet, a B2B platform for building internal tools. My work involves building apps, exploring use cases, and helping people understand the product.",
+  intro: "I'm an Associate Product Marketing Manager at ToolJet, a B2B platform for building internal tools. I own the accuracy of its content and its visibility in AI answers, and I automate the work around both.",
 
   // Your own words go here. The current text is from your LinkedIn About; rewrite it in your voice.
   bio: [
-    "I am an engineering graduate, currently working as a DevRel Engineer at ToolJet, a B2B platform for building internal tools. My work involves building apps, exploring use cases, and helping people understand the product.",
+    "I am an engineering graduate, currently an Associate Product Marketing Manager at ToolJet, a B2B platform for building internal tools. I keep its 597 pages accurate, own its AEO, and build the automation behind both.",
     "I'm interested in the decisions behind what gets built: whose problem it solves, what matters most, and where it could work better."
   ],
 
