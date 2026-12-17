@@ -1,0 +1,42 @@
+# Athulya R
+
+> Athulya R is an Associate Product Marketing Manager at ToolJet. She owns its content accuracy and AEO, and builds the automation behind both.
+
+## Experience
+
+### Associate Product Marketing Manager, ToolJet (Nov 2025 – Now)
+https://www.tooljet.com
+- Product Strategy & Competitor Analysis: Working directly with the founder, evaluated ToolJet against competitors on build quality, speed and AI credit cost, and found product gaps through hands-on use. Presented findings to leadership and the product team, which shaped the MCP roadmap.
+- Content Ownership & Automation: Own ToolJet’s content across the website, blog, X, Reddit and LinkedIn, and raise docs fixes. Developed an automation flow from scratch that audits pages against every product change.
+- AEO: Own how AI answers cite ToolJet: find buyer questions, see why rivals win, fix pages, write guides, retest.
+- Product Launches & GTM: Coordinated cross-functional launch work for ToolJet MCP and ToolJet 4.0, including email campaigns, newsletters, Product Hunt messaging and prospect demos.
+- Developer Education: Co-authored ToolJet Academy’s “ToolJet Admin” course on enterprise deployment and governance.
+
+### Business Technology Analyst, R&D Innovation, Deloitte USI (Jun 2024 – Sep 2025)
+https://www.deloitte.com/in/en.html
+Managed UK and Belgium R&D tax credit projects in the Global Investment & Innovation team. Worked as the link between technical and tax teams, from gathering requirements to delivering client reports. Helped secure claims on over £100M of R&D spend, bringing clients over £20M in benefits.
+
+### Software Engineering Intern, Eikona Tech (Feb – Jun 2024)
+https://www.eikona.tech/
+Developed employee management system for facial recognition–based attendance.
+
+### Software Engineering Intern, Pegasystems (May – Aug 2023)
+https://www.pega.com/
+Automated timesheet reminders within org & JWT-based onboarding authentication flows (+ data scraping) for contact enrichment from ZoomInfo.
+
+### Software Engineering Intern, Gieom (May – Jun 2022)
+https://www.gieom.com/
+Built web pages for a doorstep banking kiosk (part of digitization initiative).
+
+## Pages
+
+- [Home](https://athulya-psi.vercel.app/)
+- [Work](https://athulya-psi.vercel.app/work.html): projects and case studies
+- [Concepts](https://athulya-psi.vercel.app/concepts.html)
+- [Books](https://athulya-psi.vercel.app/books.html): what she is reading
+
+## Links
+
+- [GitHub](https://github.com/Athulya-cloud)
+- [LinkedIn](https://www.linkedin.com/in/athulya-/)
+- [X](https://x.com/Athulya___)
