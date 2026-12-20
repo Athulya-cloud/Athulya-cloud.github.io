@@ -29,7 +29,7 @@ window.WORK_LIFE = [
     ]
   },
   {
-    role: "Business Technology Analyst, R&D Innovation",
+    role: "Business Technology Analyst, R&D",
     company: "Deloitte USI",
     logo: "assets/logos/deloitte.png",
     url: "https://www.deloitte.com/in/en.html",
