@@ -217,7 +217,11 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 #currently { margin: 0; padding: 0; }
 .home-label { margin: 0 0 16px; color: var(--text-subtle); font-size: 13px; font-weight: 500; }
 
-.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+.home-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 16px; }
+/* Case studies get half a row each; side projects sit three to a row, so they read as secondary */
+.home-grid > .hg-card { grid-column: span 2; }
+.home-grid > .hg-card.is-case { grid-column: span 3; }
+.home-grid > .hg-card:not(.is-case) .hg-title { font-size: 13.5px; font-weight: 500; color: var(--text-muted); }
 .hg-card { display: block; color: var(--text); text-decoration: none !important; background-image: none !important; }
 .hg-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 14px; }
 .hg-art { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--hg-bg); }
@@ -257,7 +261,7 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
   .ha-foot { margin-top: 0; }
   .home-main { padding-top: 48px; gap: 56px; }
 }
-@media (max-width: 480px) { .home-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .home-grid > .hg-card, .home-grid > .hg-card.is-case { grid-column: 1 / -1; } .home-grid > .hg-card:not(.is-case) { grid-column: span 3; } }
 
 /* Home card with three app screens (Swiggy): middle one raised */
 .hg-art.is-trio > .hg-ph { position: absolute; inset: auto; margin: 0; top: 50%; left: 50%; height: 70%; width: auto; max-width: none; max-height: none; border-radius: 12px; box-shadow: 0 18px 36px -14px #000, 0 0 0 1px #ffffff14; transition: translate .45s var(--ease-page); }
