@@ -238,15 +238,17 @@ html[data-look] #currently .currently-row { font-size: 16px; line-height: 1.8; m
 .hr-logo { width: 32px; height: 32px; border-radius: 7px; background: #fff; overflow: hidden; display: grid; place-items: center; }
 .hr-logo img { width: 100%; height: 100%; object-fit: contain; }
 .hr-logo.is-mono { background: var(--panel); color: var(--text); font-weight: 700; font-size: 13px; box-shadow: inset 0 0 0 1px var(--border); }
-.hr-head { display: flex; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; }
+.hr-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 12px; cursor: pointer; list-style: none; }
+.hr-head::-webkit-details-marker { display: none; }
+.hr-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.hr-end { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.hr-chev { width: 7px; height: 7px; border: solid var(--text-subtle); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.hr-head:hover .hr-chev { border-color: var(--text); }
+.hr-body[open] .hr-chev { transform: translateY(1px) rotate(225deg); }
 .hr-title { margin: 0; color: var(--text); font-size: 15px; font-weight: 600; }
 .hr-co { color: var(--text-muted); font-weight: 400; }
-.hr-logo-link { display: block; border-radius: 7px; transition: opacity .15s; }
-.hr-logo-link:hover { opacity: .8; }
-.hr-co-link { color: inherit; text-decoration: none; background-image: none !important; border-bottom: 1px dotted currentColor; transition: color .15s, border-color .15s; }
-.hr-co-link:hover { color: var(--text); border-bottom-style: solid; }
-.hr-co-arr { display: inline-block; font-size: .85em; opacity: .6; transition: transform .15s, opacity .15s; }
-.hr-co-link:hover .hr-co-arr { opacity: 1; transform: translate(1px, -1px); }
+.hr-logo-link { display: block; align-self: start; border-radius: 7px; transition: transform .15s, box-shadow .15s; }
+.hr-logo-link:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--text-muted); }
 .hr-dates { color: var(--text-subtle); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .hr-line { margin: 3px 0 0; color: var(--text-muted); font-size: 14px; }
 

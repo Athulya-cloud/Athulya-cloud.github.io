@@ -420,18 +420,20 @@
   function renderHomeRoles() {
     var el = $("home-roles");
     if (!el) return;
-    el.innerHTML = (window.WORK_LIFE || []).map(function (r) {
+    el.innerHTML = (window.WORK_LIFE || []).map(function (r, i) {
       var logo = r.logo ? '<span class="hr-logo"><img src="' + esc(r.logo) + '" alt="" loading="lazy"></span>' :
         '<span class="hr-logo is-mono" aria-hidden="true">' + esc((r.company || "?").charAt(0)) + "</span>";
-      var href = r.url ? ' href="' + esc(r.url) + '" target="_blank" rel="noopener"' : "";
-      if (r.url) logo = '<a class="hr-logo-link"' + href + ' tabindex="-1" aria-hidden="true">' + logo + "</a>";
-      var co = r.url ? '<a class="hr-co-link"' + href + ">" + esc(r.company) + ' <span class="hr-co-arr" aria-hidden="true">\u2197</span></a>' : esc(r.company);
-      return "<li>" + logo + '<div class="hr-body"><div class="hr-head"><h3 class="hr-title">' + esc(r.role) +
-        ' <span class="hr-co">' + co + '</span></h3><span class="hr-dates">' + esc(r.dates || "") + "</span></div>" +
-        (r.text ? '<p class="hr-line">' + esc(r.text) + "</p>" : (r.line ? '<p class="hr-line">' + esc(r.line) + "</p>" : "")) +
+      // The logo is the only link to the company, so it carries the name for screen readers and on hover.
+      if (r.url) logo = '<a class="hr-logo-link" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="Visit ' + esc(r.company) + '" aria-label="Visit ' + esc(r.company) + '">' + logo + "</a>";
+      var line = r.text || r.line;
+      var body = (line ? '<p class="hr-line">' + esc(line) + "</p>" : "") +
         (r.points && r.points.length ? '<ul class="hr-points">' + r.points.map(function (pt) {
           return '<li class="hr-pt"><strong>' + esc(pt.k) + ":</strong> <p>" + esc(pt.t) + "</p></li>";
-        }).join("") + "</ul>" : "") + "</div></li>";
+        }).join("") + "</ul>" : "");
+      return "<li>" + logo + '<details class="hr-body"' + (i === 0 ? " open" : "") + ">" +
+        '<summary class="hr-head"><h3 class="hr-title">' + esc(r.role) + ' <span class="hr-co">' + esc(r.company) + "</span></h3>" +
+        '<span class="hr-end"><span class="hr-dates">' + esc(r.dates || "") + '</span><span class="hr-chev" aria-hidden="true"></span></span></summary>' +
+        body + "</details></li>";
     }).join("");
   }
 
